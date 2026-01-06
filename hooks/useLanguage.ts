@@ -2,12 +2,19 @@ import { useEffect, useState } from 'react';
 import { TranslationLanguage } from '@stream-io/video-react-sdk';
 
 const LANGUAGE_SETTINGS_KEY = '@pronto/lng-settings';
+const SUPPORTED_LANGUAGES = ['en', 'de', 'es', 'zh'];
+
+const getBrowserLanguage = (): string => {
+  if (typeof window === 'undefined') return 'en';
+  // Get browser language and normalize (e.g., zh-CN -> zh)
+  const browserLang = window.navigator.language.split('-')[0];
+  // Return if supported, otherwise fallback to 'en'
+  return SUPPORTED_LANGUAGES.includes(browserLang) ? browserLang : 'en';
+};
 
 export const useLanguage = () => {
   const [language, setLanguage] = useState<string>(
-    () =>
-      getStoredLanguage() ||
-      (typeof window !== 'undefined' ? window.navigator.language : 'en'),
+    () => getStoredLanguage() || getBrowserLanguage(),
   );
 
   useEffect(() => {
