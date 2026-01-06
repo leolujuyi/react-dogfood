@@ -128,7 +128,7 @@ export const SettingsTabModalMenu = (props: {
   tabModalProps: ToggleSettingsTabModalProps;
   layoutProps: LayoutSelectorProps;
 }) => {
-  const { setLanguage } = useLanguage();
+  const { language, setLanguage } = useLanguage();
   const { t } = useI18n();
 
   const { tabModalProps, layoutProps } = props;
@@ -185,7 +185,7 @@ export const SettingsTabModalMenu = (props: {
       </TabWrapper>
 
       <TabWrapper icon="language" label={t('Language')} inMeeting>
-        <LanguageMenu setLanguage={setLanguage} />
+        <LanguageMenu language={language} setLanguage={setLanguage} />
       </TabWrapper>
 
       <TabWrapper
