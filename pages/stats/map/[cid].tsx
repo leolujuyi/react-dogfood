@@ -17,15 +17,7 @@ export default function MapStats(props: ServerSideCredentialsProps) {
   useEffect(() => {
     const query = router.query;
     const callSessionId = query['call_session_id'] as string | undefined;
-    const start_time = query['start_time'] as string | undefined;
-    const end_time = query['end_time'] as string | undefined;
-    const exclude_publishers = query['exclude_publishers'] as
-      | string
-      | undefined;
-    const exclude_subscribers = query['exclude_subscribers'] as
-      | string
-      | undefined;
-    const exclude_sfus = query['exclude_sfus'] as string | undefined;
+
 
     const _client = getClient({ apiKey, user, userToken }, environment);
     window.client = _client;
@@ -35,20 +27,11 @@ export default function MapStats(props: ServerSideCredentialsProps) {
     (async () => {
       try {
         await _call.get();
-        const stats = await _call.getCallStatsMap(
-          {
-            start_time,
-            end_time,
-            exclude_publishers: exclude_publishers === 'true',
-            exclude_subscribers: exclude_subscribers === 'true',
-            exclude_sfus: exclude_sfus === 'true',
-          },
-          callSessionId,
-        );
+        const stats = await _call.getCallStats(callSessionId || '');
         console.log('Call participants stats:', stats);
         setData(stats);
       } catch (err) {
-        setData({ message: 'Failed to get call stats map', err });
+        setData({ message: 'Failed to get call stats', err });
       }
     })();
 
